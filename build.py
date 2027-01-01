@@ -19,12 +19,13 @@ services=[
 ('dogum-gunu-organizasyonu','Doğum günü organizasyonu','Her yaşın kutlayacak bir hikâyesi var.','Doğum günü kutlamanıza uygun balon, fon ve dekor seçenekleriyle fotoğraf çekimine elverişli bir kutlama alanı hazırlayalım.','baby-shower.webp','peach',['Temaya uygun dekor','Zincir balon','Fotoğraf köşesi','Konsepte uygun renkler'],'Kutlama yaşını, mekânı ve istediğiniz temayı belirttiğinizde mevcut dekor seçenekleriyle uyumlu bir plan çıkarabiliriz. Özel figür ve aksesuarları teklif aşamasında teyit edelim.'),
 ('acilis-organizasyonu','Açılış organizasyonu','İşletmenizin ilk gününe yakışan karşılama.','Mağaza ve işletme açılışları için balon dekoru, karşılama alanı ve bistro masa seçenekleriyle davetinize uygun düzen.','bistro-masa.webp','gold',['Bistro masa kiralama','Balon dekoru','Karşılama alanı düzeni','Konsepte uygun detaylar'],'Açılış alanının giriş genişliği, misafir sayısı ve açık/kapalı mekân bilgisi masa ve süsleme yerleşimini etkiler. İşletmenizin renklerini ve açılış saatini paylaşın.'),
 ('bistro-masa-kiralama','Bistro masa kiralama','Davetlerinize şık ve pratik dokunuş.','Açılış, söz, nişan, doğum günü ve diğer etkinlikler için siyah, beyaz veya kırmızı örtülü bistro masa seçenekleri.','bistro-masa.webp','stone',['Bistro masalar','Siyah, beyaz, kırmızı örtüler','Etkinliğe uygun masa düzeni','Randevulu kiralama'],'Kaç masa gerektiğini, etkinliğin süresini, teslim ve kurulum adresini paylaşın. Müsaitlik, nakliye ve kiralama kapsamı teklif sırasında kesinleştirilir.'),
-('gelin-yolu-dekorasyon','Gelin yolu ve dekorasyon','İlk adımınızdan itibaren büyüleyici.','Beyaz veya kırmızı perdeli giriş düzenleri, çiçek detayları ve kırmızı halı ile gelin yolu ve organizasyon alanı dekorasyonu.','gelin-yolu.webp','green',['Perdeli giriş düzeni','Çiçek detayları','Gelin yolu','Açık alan kurulum planı'],'Gelin yolunun uzunluğu ve zeminin durumu ile girişteki basamaklar yerleşimi etkiler. Kurulum alanını ve tercih ettiğiniz renkleri önceden paylaşmanız yeterli.')
+('gelin-yolu-dekorasyon','Gelin yolu ve dekorasyon','İlk adımınızdan itibaren büyüleyici.','Beyaz veya kırmızı perdeli giriş düzenleri, çiçek detayları ve kırmızı halı ile gelin yolu ve organizasyon alanı dekorasyonu.','gelin-yolu.webp','green',['Perdeli giriş düzeni','Çiçek detayları','Gelin yolu','Açık alan kurulum planı'],'Gelin yolunun uzunluğu ve zeminin durumu ile girişteki basamaklar yerleşimi etkiler. Kurulum alanını ve tercih ettiğiniz renkleri önceden paylaşmanız yeterli.'),
+('sunnet-arabasi-susleme','Sünnet arabası süsleme','Küçük beyin büyük gününe yakışan araba.','Sünnet arabanız için balon, tül, taç ve maşallah detaylarıyla şık ve özel süsleme tasarımları.','sunnet-arabasi.webp','blue',['Balon süsleme','Tül ve kurdele detayları','Taç ve figür süsleri','Randevulu hizmet'],'Aracın modelini ve rengini, sünnet tarihini ve süslemenin yapılacağı adresi paylaşın. Renk ve figür seçenekleri ile süsleme saatini randevu sırasında birlikte netleştirelim.')
 ]
 gallery=[
 ('kina-kirmizi.webp','Kırmızı kına fonu ve beyaz oturma grubu','kina'),
 ('kina-gece.webp','Kırmızı kına sahnesi ve siyah oturma grubu','kina'),
-('kina-mavi.webp','Lacivert fon ve altın renkli taht','kina'),
+('kina-mavi.webp','Lacivert fon, ışıklar ve altın renkli puflar','kina'),
 ('kina-mor.webp','Mor ve altın renkli kına tahtı','kina'),
 ('kina-yesil.webp','Zümrüt yeşili dekor ve oturma grubu','kina'),
 ('kina-taht.webp','Kırmızı cibinlikli kına tahtı','kina'),
@@ -34,6 +35,7 @@ gallery=[
 ('gelin-yolu.webp','Kırmızı perdeli gelin yolu','dekor'),
 ('gelin-yolu-beyaz.webp','Beyaz perdeli bahçe yolu','dekor'),
 ('baby-shower.webp','Baby shower ve cinsiyet öğrenme konsepti','baby'),
+('sunnet-arabasi.webp','Sünnet arabası süsleme konsepti','dekor'),
 ('bistro-masa.webp','Siyah, beyaz ve kırmızı bistro masa konsepti','dekor')]
 districts={
 'mamak':('Mamak','Mamak merkezli organizasyon taleplerinde ev, apartman bahçesi, salon veya açık hava alanı adresinizi ve mümkünse alan ölçüsünü paylaşın. Dar girişli alanlar için ekipmanın geçişini önceden planlayalım.'),
@@ -59,7 +61,9 @@ def links(prefix=''):
 def brand(): return '<a class="brand" href="/" aria-label="Jasmin Organizasyon ana sayfa"><span class="mark">J</span><span><strong>Jasmin<span class="brand-dot">.</span></strong><small>ORGANİZASYON</small></span></a>'
 def image(file,alt,cls='',eager=False):
     if (ASSETS/file).exists():
-        return f'<img class="{cls}" src="/assets/{file}" alt="{esc(alt)}" decoding="async" {"fetchpriority=high" if eager else "loading=lazy"}>'
+        small=file.replace('.webp','-800.webp')
+        srcset=f'srcset="/assets/{small} 800w, /assets/{file} 1600w" sizes="(max-width:800px) {"100vw" if eager else "50vw"}, {"600px" if eager else "400px"}"' if (ASSETS/small).exists() else ''
+        return f'<img class="{cls}" src="/assets/{file}" {srcset} alt="{esc(alt)}" decoding="async" {"fetchpriority=high" if eager else "loading=lazy"}>'
     if (ASSETS/'concept-hero.jpg').exists() and eager and file=='nisan-krem.webp':
         return '<img class="'+cls+'" src="/assets/concept-hero.jpg" alt="Krem ve şampanya tonlarında örnek konsept tasarımı" width="1536" height="1024" fetchpriority="high" decoding="async"><span class="concept-label">Temsili konsept görseli</span>'
     return f'<div class="photo-fallback {cls}" aria-hidden="true"><i></i><b></b><em>J</em><span>{esc(alt.split(" ve ")[0])}</span></div>'

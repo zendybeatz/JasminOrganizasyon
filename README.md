@@ -4,7 +4,7 @@ Statik, mobil uyumlu, Ankara Mamak odaklı site. Sunucu veya ücretli JavaScript
 
 ## Gerçek görsellerin yerleştirilmesi
 
-WhatsApp'tan gönderilen görsellerin yerel aktarımı DNS hatası nedeniyle tamamlanamadı. Bu yüzden ana sayfa, temsili olduğu açıkça belirtilen konsept görseli ile açılır; diğer alanlar dekoratif düzen içerir. Gerçek görseller geldiğinde aşağıdaki dosya adlarıyla `dist/assets/` içine bırakıp `python build.py` çalıştırın. Galeri ve hizmet görselleri otomatik görünür.
+Gerçek fotoğraflar temizlenip büyütülerek `dist/assets/` içine yerleştirildi. Henüz gelmeyenler: `bistro-masa.webp` ve `kina-mor.webp`. Bunları aynı adla ekleyip `python build.py` çalıştırın; galeri ve hizmet görselleri otomatik görünür. `-800.webp` dosyaları telefonda hızlı açılması için küçük kopyalardır (isteğe bağlı). `baby-shower.webp` ve `sunnet-arabasi.webp` reklam afişinden gelen konsept görselleridir.
 
 | Gönderilme sırası | Dosya adı |
 |---|---|
@@ -21,6 +21,7 @@ WhatsApp'tan gönderilen görsellerin yerel aktarımı DNS hatası nedeniyle tam
 | 11 | kina-yesil.webp |
 | 12 | nisan-mavi.webp |
 | 13 | kina-taht.webp |
+| 14 | sunnet-arabasi.webp |
 
 Gerçek iş fotoğrafları ile reklam konseptleri arasındaki ayrımı koruyun. Telefon numarası afişten, hizmet bölgesi müşteri bilgisinden alınmıştır. Açık adres, işletme koordinatı, yorum puanı veya çalışma saatleri uydurulmamıştır. Canlı sitede doğrulanmış işletme bilgileri ve sosyal profiller eklenebilir.
 
