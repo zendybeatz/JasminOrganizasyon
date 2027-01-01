@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://jasmin-organizasyon.frillyoak64.chatgpt.site/sitemap.xml

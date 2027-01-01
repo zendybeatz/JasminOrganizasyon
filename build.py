@@ -1,13 +1,19 @@
 from pathlib import Path
-import html, json, shutil
-from urllib.parse import quote
+import html, json, re
+from urllib.parse import quote, urlparse
 
 ROOT=Path(__file__).parent
-OUT=ROOT/'dist'
+OUT=ROOT
 ASSETS=OUT/'assets'
-BASE='https://jasmin-organizasyon.frillyoak64.chatgpt.site'
+# Alan adı bağlanınca yalnızca bu satırı değiştirin (ör. 'https://www.alanadi.com') ve `python build.py` çalıştırın.
+BASE='https://zendybeatz.github.io/JasminOrganizasyon'
+PREFIX=urlparse(BASE).path.rstrip('/')
 PHONE='0534 609 22 79'
 WA='https://wa.me/905346092279'
+def rebase(doc):
+    """Kök bağlantıları alt klasörde yayına uygun hale getirir."""
+    doc=re.sub(r'((?:href|src|data-photo)=")/(?!/)',lambda m:m[1]+PREFIX+'/',doc)
+    return re.sub(r'srcset="[^"]*"',lambda m:m[0].replace('/assets/',PREFIX+'/assets/'),doc)
 def esc(x): return html.escape(str(x),quote=True)
 def whatsapp(topic='organizasyon'): return WA+'?text='+quote('Merhaba Jasmin Organizasyon, '+topic+' hakkında bilgi ve teklif almak istiyorum.')
 
@@ -94,7 +100,7 @@ def write(page,title,desc,content,structured=None,photo=None):
     ogimage=f'<meta property="og:image" content="{BASE}/assets/{photo}"><meta name="twitter:card" content="summary_large_image">' if photo and (ASSETS/photo).exists() else '<meta name="twitter:card" content="summary">'
     document=f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#751e43"><meta property="og:locale" content="tr_TR"><meta property="og:type" content="website"><meta property="og:site_name" content="Jasmin Organizasyon"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canonical}">{ogimage}<meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">{metadata}<script defer src="/assets/site.js"></script></head><body><a class="skip" href="#main">İçeriğe geç</a><div class="topbar"><div class="wrap"><span>Mamak, Ankara <span class="top-delimiter">·</span> Randevulu hizmet</span><a href="tel:+905346092279">{PHONE}</a></div></div><header class="header"><div class="wrap nav-wrap">{brand()}<button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menüyü aç">☰</button><nav id="navigation" class="nav" aria-label="Ana menü">{links()}</nav>{action("Teklif al",cls="button nav-cta")}</div></header><main id="main">{content}</main>{footer()}</body></html>'''
     file=OUT/page/'index.html' if page else OUT/'index.html'
-    file.parent.mkdir(parents=True,exist_ok=True);file.write_text(document,encoding='utf-8')
+    file.parent.mkdir(parents=True,exist_ok=True);file.write_text(rebase(document),encoding='utf-8')
     pages.append(path)
 
 def gallery_html():
@@ -128,6 +134,6 @@ for slug,(name,bodytext) in districts.items():
 
 OUT.joinpath('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+p+'</loc></url>' for p in pages)+'</urlset>',encoding='utf-8')
 OUT.joinpath('robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n',encoding='utf-8')
-OUT.joinpath('404.html').write_text('<!doctype html><html lang="tr"><meta charset="utf-8"><title>Sayfa bulunamadı | Jasmin Organizasyon</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/style.css"><div class="wrap section"><h1>Sayfa bulunamadı.</h1><p>Aradığınız sayfa taşınmış olabilir.</p><a class="button" href="/">Ana sayfaya dön</a></div></html>',encoding='utf-8')
+OUT.joinpath('404.html').write_text(rebase('<!doctype html><html lang="tr"><meta charset="utf-8"><title>Sayfa bulunamadı | Jasmin Organizasyon</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/style.css"><div class="wrap section"><h1>Sayfa bulunamadı.</h1><p>Aradığınız sayfa taşınmış olabilir.</p><a class="button" href="/">Ana sayfaya dön</a></div></html>'),encoding='utf-8')
 print(f'{len(pages)} SEO sayfası oluşturuldu.')
 

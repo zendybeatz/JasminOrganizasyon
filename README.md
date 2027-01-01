@@ -1,10 +1,10 @@
 # Jasmin Organizasyon — site kaynakları
 
-Statik, mobil uyumlu, Ankara Mamak odaklı site. Sunucu veya ücretli JavaScript bağımlılığı yoktur. `dist/` klasörü yayın çıktısıdır; özel alan adına geçiş öncesinde `build.py` içindeki `BASE` adresini kesinleşen alan adıyla değiştirin ve `python build.py` çalıştırın.
+Statik, mobil uyumlu, Ankara Mamak odaklı site. Sunucu veya ücretli JavaScript bağımlılığı yoktur. Site deponun ana klasöründen GitHub Pages ile yayınlanır; özel alan adına geçişte `build.py` içindeki `BASE` adresini kesinleşen alan adıyla değiştirin ve `python build.py` çalıştırın.
 
 ## Gerçek görsellerin yerleştirilmesi
 
-Gerçek fotoğraflar temizlenip büyütülerek `dist/assets/` içine yerleştirildi. Henüz gelmeyenler: `bistro-masa.webp` ve `kina-mor.webp`. Bunları aynı adla ekleyip `python build.py` çalıştırın; galeri ve hizmet görselleri otomatik görünür. `-800.webp` dosyaları telefonda hızlı açılması için küçük kopyalardır (isteğe bağlı). `baby-shower.webp` ve `sunnet-arabasi.webp` reklam afişinden gelen konsept görselleridir.
+Gerçek fotoğraflar temizlenip büyütülerek `assets/` içine yerleştirildi. Henüz gelmeyenler: `bistro-masa.webp` ve `kina-mor.webp`. Bunları aynı adla ekleyip `python build.py` çalıştırın; galeri ve hizmet görselleri otomatik görünür. `-800.webp` dosyaları telefonda hızlı açılması için küçük kopyalardır (isteğe bağlı). `baby-shower.webp` ve `sunnet-arabasi.webp` reklam afişinden gelen konsept görselleridir.
 
 | Gönderilme sırası | Dosya adı |
 |---|---|
@@ -28,7 +28,7 @@ Gerçek iş fotoğrafları ile reklam konseptleri arasındaki ayrımı koruyun. 
 ## Yayın öncesi SEO
 
 - `BASE` alan adını doğrulayın; yeniden build alın.
-- `dist/` içeriğini web sunucusunun kök dizinine yayınlayın. GitHub Pages için özel alan adlı kök yayın tercih edin.
+- GitHub Pages: Settings > Pages > `main` dalı, `/ (root)` klasörü.
 - Google Search Console'da alan adını doğrulayın, `/sitemap.xml` gönderin; URL Denetimi ile ana sayfa ve hizmet sayfalarını kontrol edin.
 - Google İşletme Profili'nde firma adı, telefon ve doğrulanmış hizmet alanlarını eşleştirin.
 - WhatsApp numarasının aktif olduğunu, telefon ve form bağlantılarını mobil cihazda test edin.
